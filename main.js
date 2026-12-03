@@ -1,11 +1,11 @@
-// console.log("Hello, World");
-// console.log(1 + 20);
-// console.log([1, 2, 3]);
-// console.table([
-//   { 과목: "HTML", 점수: 90 },
-//   { 과목: "python", 점수: 80 },
-//   { 과목: "DB", 점수: 96 },
-// ]);
+console.log("Hello, World");
+console.log(1 + 20);
+console.log([1, 2, 3]);
+console.table([
+  { 과목: "HTML", 점수: 90 },
+  { 과목: "python", 점수: 80 },
+  { 과목: "DB", 점수: 96 },
+]);
 
 // var age = 30; 현재는 사용하지 않는 문법
 
