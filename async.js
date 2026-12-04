@@ -1,0 +1,55 @@
+// // console.log("1. 시작");
+// // // Web API 비동기 다른 작업을 허용 자바 엔진 x
+// // setTimeout(() => console.log("3. 타이머 (1000ms)"), 1000);
+
+// // console.log("2. 종료");
+
+// // // Promise : 비동기로 실행된 작업이 끝난 뒤 그 결과를 돌려주는 역활 / 자바스크립트에만 있는 개념
+
+// // console.clear();
+// const success = new Promise((resolve, reject) => {
+//   // 비동기 로직처리 (시간이 많이 소모되는 작업, 서버에 1년치 데이터 요청)
+//   //   setTimeout(() => resolve("성공"), 1000);
+//   setTimeout(() => reject("작업실패"), 1000);
+// });
+
+// console.log("Rromise 생성 :", success); // pending 대기중...
+
+// // then 콜백
+// success
+//   .then((result) => {
+//     console.log("작업완료 후 처리:", result);
+//     console.log("Promise의 상태:", success); // fulfilled 작업완료
+//   })
+//   .catch((error) => {
+//     console.log("작업실패 후 처리:", error);
+//     console.log("Promise의 상태:", success); // rejected
+//   })
+//   .finally(() => console.log("비동기 처리 완료"));
+
+// async / await
+
+// async 함수
+async function getScore() {
+  return 100;
+}
+
+/**
+     async function 함수명(){
+        await 실행로직(); // 시간이 많이 소모되는 로직(비동기 방식)    
+    }
+*/
+async function main() {
+  // Promise 가 완료될 때까지 이함수의 실행을 기다린다.
+  const response = await fetch("https://jsonplaceholder.typicode.com/users/1");
+  // HTTP 상태 코드 출력
+  console.log(response.status);
+  const user = await response.json();
+  console.log(user.name);
+}
+
+// 비동기 호출
+main();
+
+// const result = getScore();
+// console.log(result);
